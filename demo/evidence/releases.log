@@ -1,0 +1,51 @@
+Additional local release probes for the two unchanged float classes in CBOR 4df779bcf91bafa20b3029bbf6b0868749220b49
+The command was php vendor/phpstan/phpstan/phpstan.phar analyse --error-format=github --configuration=.ci-tools/phpstan.neon --debug src/OtherObject/SinglePrecisionFloatObject.php src/OtherObject/DoublePrecisionFloatObject.php
+In the consumer lock installation with PHP 8.5.13, we replaced just the executable PHAR with each release asset. The surrounding Composer metadata remained 2.3.5. SHA-256 matches the asset digest in each GitHub release.
+These are independent of the production comparison, which uses only source ZIPs.
+
+4b3ed7850a20b092331bd1040e4f54a1d3c0559b4cf006431073997ebcb4324b  vendor/phpstan/phpstan/phpstan.phar
+PHPStan - PHP Static Analysis Tool 2.3.5
+/app/src/OtherObject/DoublePrecisionFloatObject.php
+/app/src/OtherObject/SinglePrecisionFloatObject.php
+Running PHPStan\Rules\Comparison\ConstantConditionInTraitRule on the collected data
+Running PHPStan\Rules\Comparison\FunctionCallConstantConditionRule on the collected data
+Running PHPStan\Rules\Traits\NotAnalysedTraitRule on the collected data
+Running PHPStan\Rules\DeadCode\CallToConstructorStatementWithoutImpurePointsRule on the collected data
+Running PHPStan\Rules\DeadCode\CallToFunctionStatementWithoutImpurePointsRule on the collected data
+Running PHPStan\Rules\DeadCode\CallToMethodStatementWithoutImpurePointsRule on the collected data
+Running PHPStan\Rules\DeadCode\CallToStaticMethodStatementWithoutImpurePointsRule on the collected data
+Running PHPStan\Rules\Methods\MethodCallWithPossiblyRenamedNamedArgumentRule on the collected data
+Running Ekino\PHPStanBannedCode\Rules\BannedNodesRule on the collected data
+exit=0
+bd5af896c8eb831e10873a4407c37ac33118dcd88de4ea77e13cd6e6702a41cc  vendor/phpstan/phpstan/phpstan.phar
+PHPStan - PHP Static Analysis Tool 2.3.6
+/app/src/OtherObject/DoublePrecisionFloatObject.php
+/app/src/OtherObject/SinglePrecisionFloatObject.php
+Running PHPStan\Rules\Traits\NotAnalysedTraitRule on the collected data
+Running PHPStan\Rules\Comparison\ConstantConditionInTraitRule on the collected data
+Running PHPStan\Rules\Comparison\FunctionCallConstantConditionRule on the collected data
+Running PHPStan\Rules\Methods\MethodCallWithPossiblyRenamedNamedArgumentRule on the collected data
+Running PHPStan\Rules\DeadCode\CallToFunctionStatementWithoutImpurePointsRule on the collected data
+Running PHPStan\Rules\DeadCode\CallToMethodStatementWithoutImpurePointsRule on the collected data
+Running PHPStan\Rules\DeadCode\CallToConstructorStatementWithoutImpurePointsRule on the collected data
+Running PHPStan\Rules\DeadCode\CallToStaticMethodStatementWithoutImpurePointsRule on the collected data
+Running Ekino\PHPStanBannedCode\Rules\BannedNodesRule on the collected data
+::error file=src/OtherObject/DoublePrecisionFloatObject.php,line=26,col=0::Comparison operation "<" between -INF and 0 is always true.
+::error file=src/OtherObject/SinglePrecisionFloatObject.php,line=26,col=0::Comparison operation "<" between -INF and 0 is always true.
+exit=1
+87fa9aa451bb9b61d7c65d40ec7d14d5bab67e3ad74ce75a09b3140d6f22631a  vendor/phpstan/phpstan/phpstan.phar
+PHPStan - PHP Static Analysis Tool 2.3.7
+/app/src/OtherObject/DoublePrecisionFloatObject.php
+/app/src/OtherObject/SinglePrecisionFloatObject.php
+Running PHPStan\Rules\Traits\NotAnalysedTraitRule on the collected data
+Running PHPStan\Rules\Comparison\ConstantConditionInTraitRule on the collected data
+Running PHPStan\Rules\Comparison\FunctionCallConstantConditionRule on the collected data
+Running PHPStan\Rules\Methods\MethodCallWithPossiblyRenamedNamedArgumentRule on the collected data
+Running PHPStan\Rules\DeadCode\CallToFunctionStatementWithoutImpurePointsRule on the collected data
+Running PHPStan\Rules\DeadCode\CallToMethodStatementWithoutImpurePointsRule on the collected data
+Running PHPStan\Rules\DeadCode\CallToConstructorStatementWithoutImpurePointsRule on the collected data
+Running PHPStan\Rules\DeadCode\CallToStaticMethodStatementWithoutImpurePointsRule on the collected data
+Running Ekino\PHPStanBannedCode\Rules\BannedNodesRule on the collected data
+::error file=src/OtherObject/DoublePrecisionFloatObject.php,line=26,col=0::Comparison operation "<" between -INF and 0 is always true.
+::error file=src/OtherObject/SinglePrecisionFloatObject.php,line=26,col=0::Comparison operation "<" between -INF and 0 is always true.
+exit=1

@@ -1,0 +1,155 @@
+Production Commitkin comparison
+Check https://github.com/commitkin/demo-phpstan-infinite/pull/1/checks?check_run_id=151643990528
+GitHub App commitkin 2043789, run https://app.commitkin.com/runs/01a2748a-0474-710c-afa4-d8c4d4c28475
+Actions https://github.com/commitkin/demo-cbor-phpstan/actions/runs/49286944175
+Execution 01a2748a-0477-776c-9200-ceb606b6f8f2
+Command verification https://github.com/commitkin/demo-cbor-phpstan/actions/runs/49286753409
+Commitkin demo / PHPStan #6937 and Spomky-Labs/cbor-php #197
+Producer https://github.com/commitkin/demo-phpstan-infinite/pull/1
+Base 6ed4a23f2e715697027558b29304af526138b71a = phpstan-src b7771520585415e5f6e1aa2e1419888385439a11
+Head 7ad460eca93b2c3f80aae84a1ef493f45727e1a1 = phpstan-src eea09a9496b7d04b8e92ea16c6817f1ef04a4733
+Proposed merge dd4d89e9f919a32397618367bd3a6eab89cd70dc and head have tree 6e89fefe6c8b40364f3dbf791ab4efe67bb35613
+Consumer commitkin/demo-cbor-phpstan f36946c2f338eda5b644a5cd73c3309dabffdb47
+CBOR 4df779bcf91bafa20b3029bbf6b0868749220b49 on 3.4.x, src tree 21fa7681adc1826f8613d1fa1f70d9b693d72afb
+Tests tree 7db35bf14855f9481c5b753b1578596a27f78237 and .ci-tools tree 1fc192cbed8f68aff019bf328d1dce8c2e71e70b
+Linux amd64 / PHP 8.5.13 / Composer 2.11.3 / PHPUnit 12.5.48
+vendor/bin/phpunit tests/SinglePrecisionFloatTest.php tests/DoublePrecisionFloatTest.php tests/FloatRFC8949Test.php demo/StaticAnalysisTest.php
+
+The adapter checks the source manifest and runtime, loads FloatType and runs the installed bin/phpstan in a fresh process with --debug and a new TMPDIR.
+Only the two reported files are analysed. The baseline and config are unchanged. Our full src probe had unrelated unmatched bcmul baseline entries on both sides.
+The PHPStan source package uses the upstream CLI with preinstalled runtime dependencies, regenerated attributes and source metadata. No PHAR.
+The reconstructed consumer lock supplies the tools from CI. The 2.3.5 registry entry is replaced with a source ZIP for each test.
+
+Workflow excerpts from COMMITKIN_PACKAGE through COMMITKIN_RESULTS for each attempt, in order.
+The setup log and job/step prefixes are omitted. UTC timestamps retained.
+
+2026-12-14T12:32:38.5345085Z COMMITKIN_PACKAGE {"artifact":"41581c6f0bc3133ca4a9f918a459c9674bacccc758acd86e791980a1778e465f","installed":"41581c6f0bc3133ca4a9f918a459c9674bacccc758acd86e791980a1778e465f","selected_version":"2.3.x-dev","dependencies":"f2e4ce095fe9c3aef044606c0ac99baa726efe152344050fe069ad6bf94a8fbf"}
+2026-12-14T12:32:38.5347855Z COMMITKIN_TEST_START
+2026-12-14T12:32:38.6295737Z | PHPUnit 12.5.48 by Sebastian Bergmann and contributors.
+2026-12-14T12:32:38.6296275Z |
+2026-12-14T12:32:38.6296515Z | Runtime:       PHP 8.5.13
+2026-12-14T12:32:38.6296780Z |
+2026-12-14T12:32:38.6646285Z | .......................................................phpstan-src=b7771520585415e5f6e1aa2e1419888385439a11 runtime=2c2a42cbd24fae51bb440949f8a909f70413daf1be94c9f0cf5cad8e6905d074
+2026-12-14T12:32:38.6652750Z | source manifest=babd936dfe1f916d781c8650fdf2e7fd763f81c92a945fb3264c40336f4c7ae3
+2026-12-14T12:32:39.3577158Z | PHPUnit loaded /work/vendor/phpstan/phpstan/src/Type/FloatType.php 95e792d2ebf16f474c2b1e366ede895ccda9f4fb504f54eeaa92446e7735dcc1
+2026-12-14T12:32:39.3578096Z | .ci-tools/phpstan.neon 7971cddeabc0bb5ca54d39050169b2c8c32c9dbd0d50bcaab253dacc18d5fc81
+2026-12-14T12:32:39.3579142Z | .ci-tools/phpstan-baseline.neon 06c22e362afba4a203a69d8ac4912c05b0016a29288cd2032d075d95843b2d46
+2026-12-14T12:32:39.3580087Z | src/OtherObject/SinglePrecisionFloatObject.php 0713f47dea76c21c66ab746c6b64067bf3fafd4ce9ca3944b37ea07021ec354c
+2026-12-14T12:32:39.3581109Z | src/OtherObject/DoublePrecisionFloatObject.php 42509fa6bd0da727ad211d3dfbbdd7607a41abbeb3a08462df22b9261d338798
+2026-12-14T12:32:39.3582732Z | php -d auto_prepend_file=/work/demo/observe.php /work/vendor/phpstan/phpstan/bin/phpstan analyse --error-format=github --configuration=.ci-tools/phpstan.neon --debug src/OtherObject/SinglePrecisionFloatObject.php src/OtherObject/DoublePrecisionFloatObject.php
+2026-12-14T12:32:46.2411542Z | /work/src/OtherObject/DoublePrecisionFloatObject.php
+2026-12-14T12:32:46.2412094Z | /work/src/OtherObject/SinglePrecisionFloatObject.php
+2026-12-14T12:32:46.2412763Z | Running PHPStan\Rules\Methods\MethodCallWithPossiblyRenamedNamedArgumentRule on the collected data
+2026-12-14T12:32:46.2413457Z | Running PHPStan\Rules\Traits\NotAnalysedTraitRule on the collected data
+2026-12-14T12:32:46.2414181Z | Running PHPStan\Rules\DeadCode\CallToStaticMethodStatementWithoutImpurePointsRule on the collected data
+2026-12-14T12:32:46.2414992Z | Running PHPStan\Rules\DeadCode\CallToFunctionStatementWithoutImpurePointsRule on the collected data
+2026-12-14T12:32:46.2416035Z | Running PHPStan\Rules\DeadCode\CallToConstructorStatementWithoutImpurePointsRule on the collected data
+2026-12-14T12:32:46.2416958Z | Running PHPStan\Rules\DeadCode\CallToMethodStatementWithoutImpurePointsRule on the collected data
+2026-12-14T12:32:46.2417781Z | Running PHPStan\Rules\Comparison\FunctionCallConstantConditionRule on the collected data
+2026-12-14T12:32:46.2418690Z | Running PHPStan\Rules\Comparison\ConstantConditionInTraitRule on the collected data
+2026-12-14T12:32:46.2419322Z | Running Ekino\PHPStanBannedCode\Rules\BannedNodesRule on the collected data
+2026-12-14T12:32:46.2420016Z | CLI loaded /work/vendor/phpstan/phpstan/bin/phpstan 0e407867c9addbbd6ebc19aa47c1150130f5fd3739436cc8a2bfd1406372f88b
+2026-12-14T12:32:46.2421279Z | CLI loaded /work/vendor/phpstan/phpstan-doctrine/src/Type/Doctrine/Descriptors/FloatType.php 4a28164a6d98e41aac4d601d7ee9672ab31e2c43ce8a4c7b0cbc131d015be9eb
+2026-12-14T12:32:46.2422600Z | CLI loaded /work/vendor/phpstan/phpstan/src/Type/FloatType.php 95e792d2ebf16f474c2b1e366ede895ccda9f4fb504f54eeaa92446e7735dcc1
+2026-12-14T12:32:46.2423381Z | .          56 / 56 (100%)
+2026-12-14T12:32:46.2423652Z |
+2026-12-14T12:32:46.2423888Z | Time: 00:07.612, Memory: 20.00 MB
+2026-12-14T12:32:46.2424174Z |
+2026-12-14T12:32:46.2424385Z | OK (56 tests, 142 assertions)
+2026-12-14T12:32:46.2502538Z COMMITKIN_RESULTS {"passed":56,"failures":[]}
+
+2026-12-14T12:32:54.4662703Z COMMITKIN_PACKAGE {"artifact":"3ce078a89327bf8a0baeb6adac3f9e4152bc2a5d20562203578456781359eaee","installed":"3ce078a89327bf8a0baeb6adac3f9e4152bc2a5d20562203578456781359eaee","selected_version":"2.3.x-dev","dependencies":"f2e4ce095fe9c3aef044606c0ac99baa726efe152344050fe069ad6bf94a8fbf"}
+2026-12-14T12:32:54.4665998Z COMMITKIN_TEST_START
+2026-12-14T12:32:54.5616123Z | PHPUnit 12.5.48 by Sebastian Bergmann and contributors.
+2026-12-14T12:32:54.5616624Z |
+2026-12-14T12:32:54.5616890Z | Runtime:       PHP 8.5.13
+2026-12-14T12:32:54.5617184Z |
+2026-12-14T12:32:54.5966665Z | .......................................................phpstan-src=eea09a9496b7d04b8e92ea16c6817f1ef04a4733 runtime=2c2a42cbd24fae51bb440949f8a909f70413daf1be94c9f0cf5cad8e6905d074
+2026-12-14T12:32:54.5973929Z | source manifest=6bfd82bb2a2cd2fdef1df060a4fac4c68cb722b2c9cd9996a031338495a91d4d
+2026-12-14T12:32:55.2924804Z | PHPUnit loaded /work/vendor/phpstan/phpstan/src/Type/FloatType.php 4fe4113e741cc01a6d06c101a46e9b2ebba1192dcb491fe05d6746b640f9a73a
+2026-12-14T12:32:55.2926031Z | .ci-tools/phpstan.neon 7971cddeabc0bb5ca54d39050169b2c8c32c9dbd0d50bcaab253dacc18d5fc81
+2026-12-14T12:32:55.2926806Z | .ci-tools/phpstan-baseline.neon 06c22e362afba4a203a69d8ac4912c05b0016a29288cd2032d075d95843b2d46
+2026-12-14T12:32:55.2927392Z | src/OtherObject/SinglePrecisionFloatObject.php 0713f47dea76c21c66ab746c6b64067bf3fafd4ce9ca3944b37ea07021ec354c
+2026-12-14T12:32:55.2936409Z | src/OtherObject/DoublePrecisionFloatObject.php 42509fa6bd0da727ad211d3dfbbdd7607a41abbeb3a08462df22b9261d338798
+2026-12-14T12:32:55.2937657Z | php -d auto_prepend_file=/work/demo/observe.php /work/vendor/phpstan/phpstan/bin/phpstan analyse --error-format=github --configuration=.ci-tools/phpstan.neon --debug src/OtherObject/SinglePrecisionFloatObject.php src/OtherObject/DoublePrecisionFloatObject.php
+2026-12-14T12:33:02.0963342Z | /work/src/OtherObject/DoublePrecisionFloatObject.php
+2026-12-14T12:33:02.0963755Z | /work/src/OtherObject/SinglePrecisionFloatObject.php
+2026-12-14T12:33:02.0964194Z | Running PHPStan\Rules\Methods\MethodCallWithPossiblyRenamedNamedArgumentRule on the collected data
+2026-12-14T12:33:02.0964974Z | Running PHPStan\Rules\Traits\NotAnalysedTraitRule on the collected data
+2026-12-14T12:33:02.0966029Z | Running PHPStan\Rules\DeadCode\CallToStaticMethodStatementWithoutImpurePointsRule on the collected data
+2026-12-14T12:33:02.0966639Z | Running PHPStan\Rules\DeadCode\CallToFunctionStatementWithoutImpurePointsRule on the collected data
+2026-12-14T12:33:02.0967207Z | Running PHPStan\Rules\DeadCode\CallToConstructorStatementWithoutImpurePointsRule on the collected data
+2026-12-14T12:33:02.0967755Z | Running PHPStan\Rules\DeadCode\CallToMethodStatementWithoutImpurePointsRule on the collected data
+2026-12-14T12:33:02.0968275Z | Running PHPStan\Rules\Comparison\FunctionCallConstantConditionRule on the collected data
+2026-12-14T12:33:02.0968742Z | Running PHPStan\Rules\Comparison\ConstantConditionInTraitRule on the collected data
+2026-12-14T12:33:02.0969177Z | Running Ekino\PHPStanBannedCode\Rules\BannedNodesRule on the collected data
+2026-12-14T12:33:02.0976245Z | ::error file=src/OtherObject/DoublePrecisionFloatObject.php,line=26,col=0::Comparison operation "<" between -INF and 0 is always true.
+2026-12-14T12:33:02.0977190Z | ::error file=src/OtherObject/SinglePrecisionFloatObject.php,line=26,col=0::Comparison operation "<" between -INF and 0 is always true.
+2026-12-14T12:33:02.0978215Z | CLI loaded /work/vendor/phpstan/phpstan/bin/phpstan 0e407867c9addbbd6ebc19aa47c1150130f5fd3739436cc8a2bfd1406372f88b
+2026-12-14T12:33:02.0979478Z | CLI loaded /work/vendor/phpstan/phpstan/src/Type/Php/FloatClassFunctionTypeSpecifyingExtension.php 04759882782a3d4ddfab8aa3915f7186a241e4def2f07653bca52e3058d80d49
+2026-12-14T12:33:02.0980857Z | CLI loaded /work/vendor/phpstan/phpstan-doctrine/src/Type/Doctrine/Descriptors/FloatType.php 4a28164a6d98e41aac4d601d7ee9672ab31e2c43ce8a4c7b0cbc131d015be9eb
+2026-12-14T12:33:02.0982196Z | CLI loaded /work/vendor/phpstan/phpstan/src/Type/FloatType.php 4fe4113e741cc01a6d06c101a46e9b2ebba1192dcb491fe05d6746b640f9a73a
+2026-12-14T12:33:02.0984206Z | F          56 / 56 (100%)
+2026-12-14T12:33:02.0984594Z |
+2026-12-14T12:33:02.0984882Z | Time: 00:07.536, Memory: 20.00 MB
+2026-12-14T12:33:02.0985212Z |
+2026-12-14T12:33:02.0985575Z | There was 1 failure:
+2026-12-14T12:33:02.0985827Z |
+2026-12-14T12:33:02.0986129Z | 1) StaticAnalysisTest::testCborFloatAnalysis
+2026-12-14T12:33:02.0986658Z | ::error file=src/OtherObject/DoublePrecisionFloatObject.php,line=26,col=0::Comparison operation "<" between -INF and 0 is always true.
+2026-12-14T12:33:02.0987381Z | ::error file=src/OtherObject/SinglePrecisionFloatObject.php,line=26,col=0::Comparison operation "<" between -INF and 0 is always true.
+2026-12-14T12:33:02.0987848Z | Failed asserting that 1 is identical to 0.
+2026-12-14T12:33:02.0988082Z |
+2026-12-14T12:33:02.0988262Z | /work/demo/StaticAnalysisTest.php:47
+2026-12-14T12:33:02.0988469Z |
+2026-12-14T12:33:02.0988625Z | FAILURES!
+2026-12-14T12:33:02.0988814Z | Tests: 56, Assertions: 142, Failures: 1.
+2026-12-14T12:33:02.1100395Z COMMITKIN_RESULTS {"passed":55,"failures":["StaticAnalysisTest::testCborFloatAnalysis StaticAnalysisTest::testCborFloatAnalysis\n::error file=src\/OtherObject\/DoublePrecisionFloatObject.php,line=26,col=0::Comparison operation \"<\" between -INF and 0 is always true.\n::error file=src\/OtherObject\/SinglePrecisionFloatObject.php,line=26,col=0::Comparison operation \"<\" between -INF and 0 is always true.\nFailed asserting that 1 is identical to 0.\n\n\/work\/demo\/StaticAnalysisTest.php:47"]}
+
+2026-12-14T12:33:07.4135717Z COMMITKIN_PACKAGE {"artifact":"3ce078a89327bf8a0baeb6adac3f9e4152bc2a5d20562203578456781359eaee","installed":"3ce078a89327bf8a0baeb6adac3f9e4152bc2a5d20562203578456781359eaee","selected_version":"2.3.x-dev","dependencies":"f2e4ce095fe9c3aef044606c0ac99baa726efe152344050fe069ad6bf94a8fbf"}
+2026-12-14T12:33:07.4138108Z COMMITKIN_TEST_START
+2026-12-14T12:33:07.5062925Z | PHPUnit 12.5.48 by Sebastian Bergmann and contributors.
+2026-12-14T12:33:07.5063387Z |
+2026-12-14T12:33:07.5063585Z | Runtime:       PHP 8.5.13
+2026-12-14T12:33:07.5063775Z |
+2026-12-14T12:33:07.5412008Z | .......................................................phpstan-src=eea09a9496b7d04b8e92ea16c6817f1ef04a4733 runtime=2c2a42cbd24fae51bb440949f8a909f70413daf1be94c9f0cf5cad8e6905d074
+2026-12-14T12:33:07.5419165Z | source manifest=6bfd82bb2a2cd2fdef1df060a4fac4c68cb722b2c9cd9996a031338495a91d4d
+2026-12-14T12:33:08.2244757Z | PHPUnit loaded /work/vendor/phpstan/phpstan/src/Type/FloatType.php 4fe4113e741cc01a6d06c101a46e9b2ebba1192dcb491fe05d6746b640f9a73a
+2026-12-14T12:33:08.2245716Z | .ci-tools/phpstan.neon 7971cddeabc0bb5ca54d39050169b2c8c32c9dbd0d50bcaab253dacc18d5fc81
+2026-12-14T12:33:08.2246232Z | .ci-tools/phpstan-baseline.neon 06c22e362afba4a203a69d8ac4912c05b0016a29288cd2032d075d95843b2d46
+2026-12-14T12:33:08.2246872Z | src/OtherObject/SinglePrecisionFloatObject.php 0713f47dea76c21c66ab746c6b64067bf3fafd4ce9ca3944b37ea07021ec354c
+2026-12-14T12:33:08.2247497Z | src/OtherObject/DoublePrecisionFloatObject.php 42509fa6bd0da727ad211d3dfbbdd7607a41abbeb3a08462df22b9261d338798
+2026-12-14T12:33:08.2248756Z | php -d auto_prepend_file=/work/demo/observe.php /work/vendor/phpstan/phpstan/bin/phpstan analyse --error-format=github --configuration=.ci-tools/phpstan.neon --debug src/OtherObject/SinglePrecisionFloatObject.php src/OtherObject/DoublePrecisionFloatObject.php
+2026-12-14T12:33:15.0295890Z | /work/src/OtherObject/DoublePrecisionFloatObject.php
+2026-12-14T12:33:15.0296439Z | /work/src/OtherObject/SinglePrecisionFloatObject.php
+2026-12-14T12:33:15.0297141Z | Running PHPStan\Rules\Methods\MethodCallWithPossiblyRenamedNamedArgumentRule on the collected data
+2026-12-14T12:33:15.0297842Z | Running PHPStan\Rules\Traits\NotAnalysedTraitRule on the collected data
+2026-12-14T12:33:15.0298605Z | Running PHPStan\Rules\DeadCode\CallToStaticMethodStatementWithoutImpurePointsRule on the collected data
+2026-12-14T12:33:15.0299483Z | Running PHPStan\Rules\DeadCode\CallToFunctionStatementWithoutImpurePointsRule on the collected data
+2026-12-14T12:33:15.0300330Z | Running PHPStan\Rules\DeadCode\CallToConstructorStatementWithoutImpurePointsRule on the collected data
+2026-12-14T12:33:15.0301225Z | Running PHPStan\Rules\DeadCode\CallToMethodStatementWithoutImpurePointsRule on the collected data
+2026-12-14T12:33:15.0301968Z | Running PHPStan\Rules\Comparison\FunctionCallConstantConditionRule on the collected data
+2026-12-14T12:33:15.0302691Z | Running PHPStan\Rules\Comparison\ConstantConditionInTraitRule on the collected data
+2026-12-14T12:33:15.0303380Z | Running Ekino\PHPStanBannedCode\Rules\BannedNodesRule on the collected data
+2026-12-14T12:33:15.0304346Z | ::error file=src/OtherObject/DoublePrecisionFloatObject.php,line=26,col=0::Comparison operation "<" between -INF and 0 is always true.
+2026-12-14T12:33:15.0305889Z | ::error file=src/OtherObject/SinglePrecisionFloatObject.php,line=26,col=0::Comparison operation "<" between -INF and 0 is always true.
+2026-12-14T12:33:15.0306814Z | CLI loaded /work/vendor/phpstan/phpstan/bin/phpstan 0e407867c9addbbd6ebc19aa47c1150130f5fd3739436cc8a2bfd1406372f88b
+2026-12-14T12:33:15.0308139Z | CLI loaded /work/vendor/phpstan/phpstan/src/Type/Php/FloatClassFunctionTypeSpecifyingExtension.php 04759882782a3d4ddfab8aa3915f7186a241e4def2f07653bca52e3058d80d49
+2026-12-14T12:33:15.0309649Z | CLI loaded /work/vendor/phpstan/phpstan-doctrine/src/Type/Doctrine/Descriptors/FloatType.php 4a28164a6d98e41aac4d601d7ee9672ab31e2c43ce8a4c7b0cbc131d015be9eb
+2026-12-14T12:33:15.0310856Z | CLI loaded /work/vendor/phpstan/phpstan/src/Type/FloatType.php 4fe4113e741cc01a6d06c101a46e9b2ebba1192dcb491fe05d6746b640f9a73a
+2026-12-14T12:33:15.0311647Z | F          56 / 56 (100%)
+2026-12-14T12:33:15.0311963Z |
+2026-12-14T12:33:15.0312255Z | Time: 00:07.524, Memory: 20.00 MB
+2026-12-14T12:33:15.0312600Z |
+2026-12-14T12:33:15.0317432Z | There was 1 failure:
+2026-12-14T12:33:15.0317805Z |
+2026-12-14T12:33:15.0318090Z | 1) StaticAnalysisTest::testCborFloatAnalysis
+2026-12-14T12:33:15.0318853Z | ::error file=src/OtherObject/DoublePrecisionFloatObject.php,line=26,col=0::Comparison operation "<" between -INF and 0 is always true.
+2026-12-14T12:33:15.0319985Z | ::error file=src/OtherObject/SinglePrecisionFloatObject.php,line=26,col=0::Comparison operation "<" between -INF and 0 is always true.
+2026-12-14T12:33:15.0320664Z | Failed asserting that 1 is identical to 0.
+2026-12-14T12:33:15.0321002Z |
+2026-12-14T12:33:15.0321238Z | /work/demo/StaticAnalysisTest.php:47
+2026-12-14T12:33:15.0321520Z |
+2026-12-14T12:33:15.0321727Z | FAILURES!
+2026-12-14T12:33:15.0321976Z | Tests: 56, Assertions: 142, Failures: 1.
+2026-12-14T12:33:15.0393016Z COMMITKIN_RESULTS {"passed":55,"failures":["StaticAnalysisTest::testCborFloatAnalysis StaticAnalysisTest::testCborFloatAnalysis\n::error file=src\/OtherObject\/DoublePrecisionFloatObject.php,line=26,col=0::Comparison operation \"<\" between -INF and 0 is always true.\n::error file=src\/OtherObject\/SinglePrecisionFloatObject.php,line=26,col=0::Comparison operation \"<\" between -INF and 0 is always true.\nFailed asserting that 1 is identical to 0.\n\n\/work\/demo\/StaticAnalysisTest.php:47"]}

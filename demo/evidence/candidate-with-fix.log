@@ -1,0 +1,127 @@
+Separate local control
+Commitkin demo / PHPStan #6937 and Spomky-Labs/cbor-php #197
+Producer https://github.com/commitkin/demo-phpstan-infinite/pull/1
+Base 6ed4a23f2e715697027558b29304af526138b71a = phpstan-src b7771520585415e5f6e1aa2e1419888385439a11
+Head 7ad460eca93b2c3f80aae84a1ef493f45727e1a1 = phpstan-src eea09a9496b7d04b8e92ea16c6817f1ef04a4733
+Proposed merge dd4d89e9f919a32397618367bd3a6eab89cd70dc and head have tree 6e89fefe6c8b40364f3dbf791ab4efe67bb35613
+Consumer commitkin/demo-cbor-phpstan f36946c2f338eda5b644a5cd73c3309dabffdb47
+CBOR 4df779bcf91bafa20b3029bbf6b0868749220b49 on 3.4.x, src tree 21fa7681adc1826f8613d1fa1f70d9b693d72afb
+Tests tree 7db35bf14855f9481c5b753b1578596a27f78237 and .ci-tools tree 1fc192cbed8f68aff019bf328d1dce8c2e71e70b
+Linux amd64 / PHP 8.5.13 / Composer 2.11.3 / PHPUnit 12.5.48
+vendor/bin/phpunit tests/SinglePrecisionFloatTest.php tests/DoublePrecisionFloatTest.php tests/FloatRFC8949Test.php demo/StaticAnalysisTest.php
+
+The adapter checks the source manifest and runtime, loads FloatType and runs the installed bin/phpstan in a fresh process with --debug and a new TMPDIR.
+Only the two reported files are analysed. The baseline and config are unchanged. Our full src probe had unrelated unmatched bcmul baseline entries on both sides.
+The PHPStan source package uses the upstream CLI with preinstalled runtime dependencies, regenerated attributes and source metadata. No PHAR.
+The reconstructed consumer lock supplies the tools from CI. The 2.3.5 registry entry is replaced with a source ZIP for each test.
+
+Rebuilt the candidate with the same Composer adapter, normalized timestamps, original source and runtime. Compare the artifact, installed and dependency hashes to the two production failures.
+Applied only demo/fix.patch (git diff 4df779bc 395cd556) in the consumer snapshot. New src tree 480764d45fc1422ff14efed3f4d2aea24cb4c683 matches CBOR 395cd5560a07b9d755ff61d5c965bb18f67c092f.
+The adapter runs offline using the prepared Composer cache. All other consumer files and test arguments are unchanged.
+
+| Composer could not detect the root package (commitkin/demo-cbor-phpstan) version, defaulting to '1.0.0'. See https://getcomposer.org/root-version
+| Composer could not detect the root package (commitkin/demo-cbor-phpstan) version, defaulting to '1.0.0'. See https://getcomposer.org/root-version
+| ./composer.json is valid
+| Composer could not detect the root package (commitkin/demo-cbor-phpstan) version, defaulting to '1.0.0'. See https://getcomposer.org/root-version
+| Loading composer repositories with package information
+| Updating dependencies
+| Lock file operations: 0 installs, 1 update, 0 removals
+|   - Upgrading phpstan/phpstan (2.3.5 => 2.3.x-dev 3ce078a)
+| Writing lock file
+| 2 package suggestions were added by new dependencies, use `composer suggest` to see details.
+| Composer could not detect the root package (commitkin/demo-cbor-phpstan) version, defaulting to '1.0.0'. See https://getcomposer.org/root-version
+| Installing dependencies from lock file (including require-dev)
+| Verifying lock file contents can be installed on current platform.
+| Package operations: 41 installs, 0 updates, 0 removals
+|   - Installing brick/math (1.0.0): Extracting archive
+|   - Installing phpstan/phpstan (2.3.x-dev 3ce078a): Extracting archive
+|   - Installing ekino/phpstan-banned-code (v3.2.0): Extracting archive
+|   - Installing phpstan/phpstan-beberlei-assert (2.0.3): Extracting archive
+|   - Installing phpstan/phpstan-deprecation-rules (2.0.5): Extracting archive
+|   - Installing phpstan/phpstan-doctrine (2.1.9): Extracting archive
+|   - Installing phar-io/version (3.2.1): Extracting archive
+|   - Installing phpstan/phpstan-phpunit (2.1.3): Extracting archive
+|   - Installing phpstan/phpstan-strict-rules (2.1.3): Extracting archive
+|   - Installing phpstan/phpstan-symfony (2.1.3): Extracting archive
+|   - Installing staabm/side-effects-detector (1.0.5): Extracting archive
+|   - Installing sebastian/version (6.0.2): Extracting archive
+|   - Installing sebastian/type (6.0.4): Extracting archive
+|   - Installing sebastian/recursion-context (7.0.1): Extracting archive
+|   - Installing sebastian/object-reflector (5.0.0): Extracting archive
+|   - Installing sebastian/object-enumerator (7.0.0): Extracting archive
+|   - Installing sebastian/global-state (8.0.3): Extracting archive
+|   - Installing symfony/polyfill-mbstring (v1.44.1): Extracting archive
+|   - Installing sebastian/exporter (7.0.3): Extracting archive
+|   - Installing sebastian/environment (8.1.2): Extracting archive
+|   - Installing sebastian/diff (7.0.1): Extracting archive
+|   - Installing sebastian/comparator (7.1.9): Extracting archive
+|   - Installing sebastian/cli-parser (4.2.1): Extracting archive
+|   - Installing phpunit/php-timer (8.0.0): Extracting archive
+|   - Installing phpunit/php-text-template (5.0.1): Extracting archive
+|   - Installing phpunit/php-invoker (6.0.0): Extracting archive
+|   - Installing phpunit/php-file-iterator (6.0.2): Extracting archive
+|   - Installing theseer/tokenizer (2.0.1): Extracting archive
+|   - Installing nikic/php-parser (v5.10.0): Extracting archive
+|   - Installing sebastian/lines-of-code (4.0.1): Extracting archive
+|   - Installing sebastian/complexity (5.0.0): Extracting archive
+|   - Installing phpunit/php-code-coverage (12.5.8): Extracting archive
+|   - Installing phar-io/manifest (2.0.4): Extracting archive
+|   - Installing myclabs/deep-copy (1.14.0): Extracting archive
+|   - Installing phpunit/phpunit (12.5.48): Extracting archive
+|   - Installing roave/security-advisories (dev-latest 7ce6c4d)
+|   - Installing symfony/var-dumper (v8.2.1): Extracting archive
+|   - Installing symfony/polyfill-php85 (v1.44.0): Extracting archive
+|   - Installing psr/log (3.0.2): Extracting archive
+|   - Installing symfony/error-handler (v8.2.1): Extracting archive
+|   - Installing symfony/polyfill-php81 (v1.38.1): Extracting archive
+| Generating autoload files
+| 30 packages you are using are looking for funding.
+| Use the `composer fund` command to find out more!
+| Composer could not detect the root package (commitkin/demo-cbor-phpstan) version, defaulting to '1.0.0'. See https://getcomposer.org/root-version
+| Checking platform requirements for packages in the vendor dir
+| ext-dom       20031129   success
+| ext-filter    8.5.13     success
+| ext-iconv     8.5.13     success
+| ext-json      8.5.13     success
+| ext-libxml    8.5.13     success
+| ext-mbstring  *          success provided by symfony/polyfill-mbstring
+| ext-phar      8.5.13     success
+| ext-simplexml 8.5.13     success
+| ext-tokenizer 8.5.13     success
+| ext-xmlwriter 8.5.13     success
+| php           8.5.13     success
+COMMITKIN_PACKAGE {"artifact":"3ce078a89327bf8a0baeb6adac3f9e4152bc2a5d20562203578456781359eaee","installed":"3ce078a89327bf8a0baeb6adac3f9e4152bc2a5d20562203578456781359eaee","selected_version":"2.3.x-dev","dependencies":"f2e4ce095fe9c3aef044606c0ac99baa726efe152344050fe069ad6bf94a8fbf"}
+COMMITKIN_TEST_START
+| PHPUnit 12.5.48 by Sebastian Bergmann and contributors.
+|
+| Runtime:       PHP 8.5.13
+|
+| .......................................................phpstan-src=eea09a9496b7d04b8e92ea16c6817f1ef04a4733 runtime=2c2a42cbd24fae51bb440949f8a909f70413daf1be94c9f0cf5cad8e6905d074
+| source manifest=6bfd82bb2a2cd2fdef1df060a4fac4c68cb722b2c9cd9996a031338495a91d4d
+| PHPUnit loaded /work/vendor/phpstan/phpstan/src/Type/FloatType.php 4fe4113e741cc01a6d06c101a46e9b2ebba1192dcb491fe05d6746b640f9a73a
+| .ci-tools/phpstan.neon 7971cddeabc0bb5ca54d39050169b2c8c32c9dbd0d50bcaab253dacc18d5fc81
+| .ci-tools/phpstan-baseline.neon 06c22e362afba4a203a69d8ac4912c05b0016a29288cd2032d075d95843b2d46
+| src/OtherObject/SinglePrecisionFloatObject.php 20825557792b9d503418e9d38bd3c1f7f14eb997d8d0309636e6fc62d22ac2c6
+| src/OtherObject/DoublePrecisionFloatObject.php 9907c17aa806ccf271a2eed4033c2c962ce263b3c338aca8f93171b2741e7c9a
+| php -d auto_prepend_file=/work/demo/observe.php /work/vendor/phpstan/phpstan/bin/phpstan analyse --error-format=github --configuration=.ci-tools/phpstan.neon --debug src/OtherObject/SinglePrecisionFloatObject.php src/OtherObject/DoublePrecisionFloatObject.php
+| /work/src/OtherObject/DoublePrecisionFloatObject.php
+| /work/src/OtherObject/SinglePrecisionFloatObject.php
+| Running PHPStan\Rules\Methods\MethodCallWithPossiblyRenamedNamedArgumentRule on the collected data
+| Running PHPStan\Rules\Traits\NotAnalysedTraitRule on the collected data
+| Running PHPStan\Rules\DeadCode\CallToStaticMethodStatementWithoutImpurePointsRule on the collected data
+| Running PHPStan\Rules\DeadCode\CallToFunctionStatementWithoutImpurePointsRule on the collected data
+| Running PHPStan\Rules\DeadCode\CallToConstructorStatementWithoutImpurePointsRule on the collected data
+| Running PHPStan\Rules\DeadCode\CallToMethodStatementWithoutImpurePointsRule on the collected data
+| Running PHPStan\Rules\Comparison\FunctionCallConstantConditionRule on the collected data
+| Running PHPStan\Rules\Comparison\ConstantConditionInTraitRule on the collected data
+| Running Ekino\PHPStanBannedCode\Rules\BannedNodesRule on the collected data
+| CLI loaded /work/vendor/phpstan/phpstan/bin/phpstan 0e407867c9addbbd6ebc19aa47c1150130f5fd3739436cc8a2bfd1406372f88b
+| CLI loaded /work/vendor/phpstan/phpstan/src/Type/Php/FloatClassFunctionTypeSpecifyingExtension.php 04759882782a3d4ddfab8aa3915f7186a241e4def2f07653bca52e3058d80d49
+| CLI loaded /work/vendor/phpstan/phpstan-doctrine/src/Type/Doctrine/Descriptors/FloatType.php 4a28164a6d98e41aac4d601d7ee9672ab31e2c43ce8a4c7b0cbc131d015be9eb
+| CLI loaded /work/vendor/phpstan/phpstan/src/Type/FloatType.php 4fe4113e741cc01a6d06c101a46e9b2ebba1192dcb491fe05d6746b640f9a73a
+| .          56 / 56 (100%)
+|
+| Time: 00:09.161, Memory: 20.00 MB
+|
+| OK (56 tests, 142 assertions)
+COMMITKIN_RESULTS {"passed":56,"failures":[]}
